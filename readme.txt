@@ -1,10 +1,10 @@
 === WP Plugin Info Card ===
-Contributors: briKou
+Contributors: briKou, ronalfy
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7Z6YVM63739Y8
-Tags: API, plugin, card, blog, developper, design, dashboard, shortcode, ajax, WordPress, plugin API, CSS, rotate, flip card, awesome, UX, ui, showcase, theme API, themes, theme, jquery, Envato
+Tags: API, plugin, card, envato
 Requires at least: 3.7
-Tested up to: 4.6.1
-Stable tag: 2.5.1
+Tested up to: 5.1
+Stable tag: 2.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -179,6 +179,11 @@ Yes, it is compatible with most recent browsers, except for Opera (but IE10+ wor
 
 
 == Changelog ==
+
+= 2.5.2 - 03/14/2019 =
+* Tested on WP 5.1 with success!
+* Tested on WP 4.7.3 with success!
+* Fix broken image URLs after plugins directory update
 
 = 2.5.1 - 11/03/2016 =
 * French translation update (thanks to @wolforg)
