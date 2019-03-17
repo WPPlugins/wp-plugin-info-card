@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: WP Plugin Info Card by b*web
- * Plugin URI: http://b-website.com/wp-plugin-info-card-for-wordpress
+ * Plugin Name: WP Plugin Info Card by MediaRon
+ * Plugin URI: https://mediaron/wp-plugin-info-card
  * Description: WP Plugin Info Card displays plugins & themes identity cards in a beautiful box with a smooth rotation effect using WordPress.org Plugin API & WordPress.org Theme API. Dashboard widget included.
  * Author: Brice CAPOBIANCO
- * Author URI: http://b-website.com/
- * Version: 2.5.2
+ * Author URI: https://mediaron.com
+ * Version: 3.0.0
  * Domain Path: /langs
  * Text Domain: wp-plugin-info-card
  */
@@ -22,26 +22,26 @@ if ( !defined( 'ABSPATH' ) ) {
 /***************************************************************
  * Define constants
  ***************************************************************/
-if ( !defined( 'WPPIC_VERSION' ) ) {	
-    define( 'WPPIC_VERSION', '2.5.2' );
+if ( !defined( 'WPPIC_VERSION' ) ) {
+    define( 'WPPIC_VERSION', '3.0.0' );
 }
 if ( !defined( 'WPPIC_PATH' ) ) {
-	define( 'WPPIC_PATH', plugin_dir_path( __FILE__ ) ); 
+	define( 'WPPIC_PATH', plugin_dir_path( __FILE__ ) . '/src/' );
 }
 if ( !defined( 'WPPIC_URL' ) ) {
-	define( 'WPPIC_URL', plugin_dir_url( __FILE__ ) ); 
+	define( 'WPPIC_URL', plugin_dir_url( __FILE__ ) . '/src/' );
 }
 if ( !defined( 'WPPIC_BASE' ) ) {
-	define( 'WPPIC_BASE', plugin_basename( __FILE__ ) ); 
+	define( 'WPPIC_BASE', plugin_basename( __FILE__ ) );
 }
 if ( !defined( 'WPPIC_NAME' ) ) {
-	define( 'WPPIC_NAME', 'WP Plugin Info Card' ); 
+	define( 'WPPIC_NAME', 'WP Plugin Info Card' );
 }
 if ( !defined( 'WPPIC_NAME_FULL' ) ) {
-	define( 'WPPIC_NAME_FULL', 'WP Plugin Info Card by b*web' ); 
+	define( 'WPPIC_NAME_FULL', 'WP Plugin Info Card by MediaRon' );
 }
 if ( !defined( 'WPPIC_ID' ) ) {
-	define( 'WPPIC_ID', 'wp-plugin-info-card' ); 
+	define( 'WPPIC_ID', 'wp-plugin-info-card' );
 }
 
 
@@ -77,9 +77,9 @@ add_action( 'init', 'wppic_load_textdomain' );
 /***************************************************************
  * Add settings link on plugin list page
  ***************************************************************/
-function wppic_settings_link( $links ) { 
-  $links[] = '<a href="' . admin_url( 'options-general.php?page=' . WPPIC_ID ) . '" title="'. __( 'WP Plugin Info Card Settings', 'wp-plugin-info-card' ) .'">' . __( 'Settings', 'wp-plugin-info-card' ) . '</a>'; 
-  return $links; 
+function wppic_settings_link( $links ) {
+  $links[] = '<a href="' . admin_url( 'options-general.php?page=' . WPPIC_ID ) . '" title="'. __( 'WP Plugin Info Card Settings', 'wp-plugin-info-card' ) .'">' . __( 'Settings', 'wp-plugin-info-card' ) . '</a>';
+  return $links;
 }
 add_filter( 'plugin_action_links_' . WPPIC_BASE, 'wppic_settings_link' );
 
@@ -89,9 +89,9 @@ add_filter( 'plugin_action_links_' . WPPIC_BASE, 'wppic_settings_link' );
  ***************************************************************/
 function wppic_meta_links( $links, $file ) {
 	if ( $file === 'wp-plugin-info-card/wp-plugin-info-card.php' ) {
-		$links[] = '<a href="http://b-website.com/wp-plugin-info-card-for-wordpress" target="_blank" title="'. __( 'Documentation and examples', 'wp-plugin-info-card' ) .'"><strong>'. __( 'Documentation and examples', 'wp-plugin-info-card' ) .'</strong></a>';
+		$links[] = '<a href="https://mediaron/wp-plugin-info-card" target="_blank" title="'. __( 'Documentation and examples', 'wp-plugin-info-card' ) .'"><strong>'. __( 'Documentation and examples', 'wp-plugin-info-card' ) .'</strong></a>';
 		$links[] = '<a href="http://b-website.com/category/plugins" target="_blank" title="'. __( 'More plugins by b*web', 'wp-plugin-info-card' ) .'">'. __( 'More plugins by b*web', 'wp-plugin-info-card' ) .'</a>';
-		$links[] = '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7Z6YVM63739Y8" target="_blank" title="' . __( 'Donate', 'wp-plugin-info-card' ) . '"><strong>' . __( 'Donate', 'wp-plugin-info-card' ) . '</strong></a>';
+		$links[] = '<a href="https://mediaron.com/give/" target="_blank" title="' . __( 'Donate', 'wp-plugin-info-card' ) . '"><strong>' . __( 'Donate', 'wp-plugin-info-card' ) . '</strong></a>';
 	}
 	return $links;
 }
@@ -105,7 +105,7 @@ function wppic_add_favicon() {
 	$screen = get_current_screen();
 	if ( $screen->id != 'toplevel_page_' . WPPIC_ID )
 		return;
-	
+
 	$favicon_url = WPPIC_URL . 'img/wppic.svg';
 	echo '<link rel="shortcut icon" href="' . $favicon_url . '" />';
 }
@@ -121,7 +121,7 @@ function wppic_delete_transients(){
 		return;*/
 	$wppic_transients = $wpdb->get_results(
 		"SELECT option_name AS name,
-		option_value AS value FROM $wpdb->options 
+		option_value AS value FROM $wpdb->options
 		WHERE option_name LIKE '_transient_wppic_%'"
 	);
 	foreach( ( array ) $wppic_transients as $singleTransient ){
@@ -140,7 +140,7 @@ function wppic_add_weekly( $schedules ) {
 	);
 	return $schedules;
 }
-add_filter( 'cron_schedules', 'wppic_add_weekly' ); 
+add_filter( 'cron_schedules', 'wppic_add_weekly' );
 
 function wppic_cron_activation() {
 	wp_schedule_event( current_time( 'timestamp' ), 'wppic-weekly', 'wppic_daily_cron' );
@@ -170,3 +170,16 @@ function wppic_activation() {
 register_activation_hook( __FILE__, 'wppic_activation' );
 register_activation_hook( __FILE__, 'wppic_cron_activation' );
 register_activation_hook( __FILE__, 'wppic_delete_transients' );
+
+
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Block Initializer.
+ */
+if( function_exists( 'register_block_type' ) ) {
+	require_once plugin_dir_path( __FILE__ ) . 'src/init.php';
+}
