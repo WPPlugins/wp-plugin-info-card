@@ -2,8 +2,8 @@
 Contributors: briKou, ronalfy
 Tags: API, plugin, card, theme, block, blocks, gutenberg
 Requires at least: 3.7
-Tested up to: 5.2
-Stable tag: 3.1.15
+Tested up to: 5.3
+Stable tag: 3.1.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,10 @@ WPPIC displays plugins & themes data in a beautiful box with a smooth rotation e
 [youtube https://www.youtube.com/watch?v=8eKDCEoXGKU&rel=0]
 
 = How does it work? =
+
+This thirteen minute video gives you an extensive overview on how WP Plugin Info Card works.
+
+[youtube https://www.youtube.com/watch?v=aPcU27-R6lU&rel=0]
 
 WP Plugin Info Card lets you display plugins & themes identity cards in a beautiful box with a smooth 3D rotation effect, or in a more large and responsive layout.
 
@@ -43,14 +47,12 @@ This plugin uses the TinyMCE API to improve UI and make inserting shortcodes eas
 [CHECK OUT THE DEMO](https://mediaron.com/wp-plugin-info-card/ "Try It!")
 
 
-
-
 = [wp-pic] Shortcode parameters =
 
 * **type:** plugin, theme (default: plugin)
 * **slug:** plugin slug name - Please refer to the plugin/theme URL on wordpress.org to determine its slug: https://wordpress.org/plugins/THE-SLUG/
-* **layout:** template layout to use - Default is "card" so you may leave this parameter empty. Available layouts are: card, large & wordpress (default: empty)
-* **scheme:** card color scheme: scheme1 to scheme10 (default: default color scheme defined in admin)
+* **layout:** template layout to use - Default is "card" so you may leave this parameter empty. Available layouts are: card, large, wordpress, and flex (default: empty)
+* **scheme:** card color scheme: scheme1 to scheme12 (default: default color scheme defined in admin)
 * **image:** image url to replace the default image or logo(default: empty)
 * **align:** center, left, right (default: empty)
 * **containerid:** custom div id, may be used for anchor (default: wp-pic-PLUGIN-NAME)
@@ -140,13 +142,11 @@ Themes by search term limit to 4 items with a two columns render
 
 = Languages =
 
-* English
-* French
-* Polish - Thanks to [Kuba Mikita](http://www.wpart.pl/ "Kuba Mikita")
-* Deutsch - Thanks to [Christian Zumbrunnen](https://profiles.wordpress.org/chzumbrunnen "Christian Zumbrunnen")
-* Serbo-Croatian - Thanks to Andrijana Nikolic from [Web Hosting Geeks](http://webhostinggeeks.com/ "Web Hosting Geeks")
+Please <a href="https://translate.wordpress.org/projects/wp-plugins/wp-plugin-info-card">contribute a translation on the plugin translation page</a>.
 
-Become a translator and send me your translation! [Contact-me](http://b-website.com/contact "Contact")
+= GitHub =
+
+Feel free to make pull requests or issues on the <a href="https://github.com/ronalfy/wp-plugin-info-card">WP Plugin Info Card GitHub account</a>.
 
 
 
@@ -163,7 +163,11 @@ Become a translator and send me your translation! [Contact-me](http://b-website.
 
 Yes, it is compatible with most recent browsers, except for Opera (but IE10+ works!)
 
+= How do I create my own template? =
 
+This video shows you how:
+
+[youtube https://www.youtube.com/watch?v=hFsVrjQXV_E&t=6s&rel=0]
 
 
 == Screenshots ==
@@ -184,6 +188,11 @@ Yes, it is compatible with most recent browsers, except for Opera (but IE10+ wor
 
 
 == Changelog ==
+
+= 3.1.16 =
+* Released 2019-06-23
+* Gutenberg block improvements
+* New color scheme (Scheme 12) for Magenta.
 
 = 3.1.15 =
 * Released 2019-06-02.
@@ -445,6 +454,9 @@ Yes, it is compatible with most recent browsers, except for Opera (but IE10+ wor
 * First release.
 
 == Upgrade Notice ==
+
+= 3.1.16 =
+* Gutenberg block improvements. New color scheme (Scheme 12) for Magenta.
 
 = 3.1.15 =
 Added layout options to Gutenberg block. Code cleanup and fixes.
