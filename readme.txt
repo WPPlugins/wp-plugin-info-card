@@ -1,70 +1,127 @@
-=== WP Plugin Info Card ===
+=== WP Plugin Info Card - Showcase Beautiful Plugin Cards, Theme Cards, and GitHub Repos Anywhere===
 Contributors: briKou, ronalfy
-Tags: API, plugin, card, theme, block, blocks, gutenberg
-Requires at least: 3.7
-Tested up to: 6.1
-Stable tag: 4.0.0
+Tags: cards, card, github, showcase, embed
+Requires at least: 6.9
+Tested up to: 7.2
+Stable tag: 6.5.7
+Requires PHP: 8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-
-WP Plugin Info Card displays plugins & themes data in a beautiful box with a smooth rotation effect using WP Plugin & Theme APIs. Dashboard widget included.
+Add beautiful, customizable cards to showcase plugins, themes, and projects from WordPress.org, GitHub repos, EDD, and third-party plugins.
 
 == Description ==
 
-> Credits: Originally developed and maintained by <a href="https://www.b-website.com/">Brice CAPOBIANCO</a>.
+WP Plugin Info Card lets you showcase WordPress plugins, GitHub repositories, Easy Digital Downloads plugins, and custom (third-party) plugins in a beautiful and customizable showcase using blocks or shortcodes (compatible with most page builders).
 
-WPPIC displays plugins & themes data in a beautiful box with a smooth rotation effect using WP Plugin & Theme APIs. Dashboard widget included.
+Whether you are displaying your own plugins, highlighting recommended tools, or displaying GitHub projects, WP Plugin Info Card gives you more flexibility than the default WordPress blocks by supporting multiple data sources with consistent, beautiful layouts you can embed anywhere.
 
-> Please rate the plugin if you like it. <a href="https://wordpress.org/support/plugin/wp-plugin-info-card/reviews/#new-post">Leave a review</a>!
+It works with WordPress.org plugins and themes, GitHub repositories, Easy Digital Downloads (EDD) products, and third-party plugins, so you are not limited to a single ecosystem to showcase your favorites.
+
+This plugin is perfect for:
+
+* Reviewers and Developers wanting to showcase projects, whether hosted on GitHub, WordPress.org, or hosted else-where and custom created.
+* WordPress contributors who'd like to embed contribution badges or past contributions on about or team pages.
+* Users wanting more design choice and layout variation than what is offered by the Core WordPress blocks.
 
 [youtube https://www.youtube.com/watch?v=8eKDCEoXGKU&rel=0]
 
-= How does it work? =
+== Why use WP Plugin Info Card? ==
 
-This thirteen minute video gives you an extensive overview on how WP Plugin Info Card works.
+The default WordPress Plugin/Theme blocks are limited to WordPress.org listings with a limited design. WP Plugin Info Card expands on that by allowing you to display plugin cards and project cards from multiple sources in several beautiful cards.
 
-[youtube https://www.youtube.com/watch?v=aPcU27-R6lU&rel=0]
+Use it to:
 
-WP Plugin Info Card lets you display plugins & themes identity cards in a beautiful box with a smooth 3D rotation effect, or in a more large and responsive layout.
+* Display WordPress.org plugin cards and theme cards anywhere on your site. Customize the grids and layouts with ease, supporting both blocks and shortcodes, and embed them anywhere.
+* Showcase GitHub repositories in a card-like grid, highlighting your favorite GitHub projects, or showcasing your own. Depending on the permissions of your GitHub token, this works for private repos.
+* Highlight premium or third-party plugins not listed on WordPress.org. For example, you'd like to feature a popular pro plugin. Simply fill in the plugin details, reference it by slug, and display it in a beautiful card.
+* Display plugin screenshots from a WordPress.org plugin in a responsive card with carousel and lightbox suppport.
+* Display a list of all WordPress.org plugins installed on your site, which is great for showing support and recognition towards plugin authors. This is perfect for About pages or "how it's made" posts/pages.
+* Display plugins or themes from WordPress.org based on a query, for example, only showing plugins by your .org username, where you're able to curate a list of plugins you contribute to in a beautiful card grid.
+* Show off your WordPress.org profile badges, which is perfect for team pages, profile pages, and about pages. Everyone loves flair.
+* Keep track of your own WordPress.org plugins/themes, with a convenient dashboard widget and friendly admin options allowing you to enter watched WordPress.org assets.
 
-It uses WordPress.org plugins API & themes API to fetch data. All you need to do is provide a valid plugin/theme ID (slug name), and then insert the shortcode in any page to make it work at once!
+== Major Features ==
 
-This plugin is very light and includes scripts and CSS only if and when required (you can force scripts enqueuing in admin settings). The shortcode may be added anywhere shortcodes are supported within your theme.
+**Multiple Data Sources**
 
-The plugin also uses WordPress transients to store data returned by the API for 12 hours (720min by default), so your page loading time will not be increased due to too many requests.
+Display plugin and project data from:
 
-The dashboard widget is very easy to set up: you simply add as many plugins and themes as you want in the admin page and they become visible in your dashboard. Fields are added on-the-fly and are sortable via drag-and-drop.
+* WordPress.org plugins and themes
+* GitHub repositories with metadata and stats
+* Easy Digital Downloads products/plugins
+* Third-party plugins and custom integrations
 
-It is perfect to keep track of your own plugins and themes!
+**Blocks and Shortcodes**
 
+WP Plugin Info Card works with the Block Editor/Gutenberg, Classic Editor, and your favorite page builder:
 
-[CHECK OUT THE DEMO](https://mediaron.com/wp-plugin-info-card/ "Try It!")
+* Use Gutenberg blocks for visual editing in the block editor.
+* Use shortcodes for classic setups and page builders such as Elementor.
 
-= Quick Links (Shortcode Documentation) =
+**GitHub Info Card / GitHub Info Cards Grid Block**
 
-* <a href="https://wppic.mediaron.com/shortcodes/wp-pic">[wp-pic] shortcode and parameters</a>.
-* <a href="https://wppic.mediaron.com/shortcodes/wp-pic-query">[wp-pic-query] shortcode and parameters</a>.
-* <a href="https://wppic.mediaron.com/shortcodes/wp-pic-site-plugins">[wp-pic-site-plugins] shortcode and parameters</a>.
+Show GitHub repositories using a dedicated block or shortcode. Display repository details, stats, and links in a compact yet informative card format. This is perfect for highlighting your favorite GitHub repository, showcasing your own, or even consolidating a list of multiple GitHub repositories into a responsive grid.
 
-= Quick Links (Block Documentation) =
+**Plugin Screenshots Block/Shortcode**
 
-* <a href="https://wppic.mediaron.com/blocks/wp-plugin-info-card-block">WP Plugin Info Card block</a>.
-* <a href="https://wppic.mediaron.com/blocks/wp-plugin-info-card-query-block">WP Plugin Info Card Query block</a>.
-* <a href="https://wppic.mediaron.com/blocks/site-plugins-card-grid">Site Plugins Card Grid block</a>.
+Display plugin screenshots from WordPress.org in a beautiful card featuring a responsive gallery/carousel layout with lightbox support. This is ideal for plugin landing pages, tutorials, announcements, and documentation.
 
-[CHECK OUT MORE EXAMPLES](https://mediaron.com/wp-plugin-info-card/ "More documentation")
+> The Screenshots block/shortcode is now compatible with third-party <a href="https://fooplugins.com/foobox/">lightbox plugin FooBox Premium</a>.
+
+**WordPress Profile/User Badges**
+
+Display your WordPress.org profile badges to highlight contributions, plugins, and community involvement. It supports dynamic and custom (user-selected) badges. These are perfect for About, Team, and Profile pages.
+
+**Third-party Plugin Support with Optional REST Support**
+
+Add plugins that are not hosted on WordPress.org, including premium and private plugins. Showcase these using the blocks/shortcodes that come with WP Plugin Info Card. Optional REST support means that if you're a third-party plugin provider, you can add your custom plugin, enable a REST endpoint, and let others automatically download your details to their own install, and have it updated automatically.
+
+**Performance Friendly**
+
+* Uses transients for caching and lazy-loading where needed.
+* Uses local options and post types for data storage/easier parsing/less custom tables.
+* Optimized for front-end performance, with things only loading where needed.
+
+== Quick Links (Shortcode Documentation) ==
+
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-pic">[wp-pic] shortcode and parameters</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-pic-query">[wp-pic-query] shortcode and parameters</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-pic-site-plugins">[wp-pic-site-plugins] shortcode and parameters</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-pic-plugin-screenshot">[wp-pic-plugin-screenshots] shortcode and parameters</a>.
+* <a href="https://docs.mediaron.com/products/wp-plugin-info-card/shortcodes/github-info-card">[github-info-card] shortcode and parameters</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-pic-badges">[wp-pic-badges] shortcode and parameters</a>.
+
+== Quick Links (Block Documentation) ==
+
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-plugin-info-card-block">WP Plugin Info Card block</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-plugin-info-card-query-block">WP Plugin Info Card Query block</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/site-plugins-card-grid">Site Plugins Card Grid block</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/plugin-screenshots-info-card">WP Plugin Info Card Plugin Screenshots block</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/the-github-info-cards-block">GitHub Info Cards Grid block</a>.
+* <a href="https://docs.mediaron.com/product/wp-plugin-info-card/badges-block">Profile Badges Block</a>.
+
+== When should I use this plugin? ==
+
+WP Plugin Info Card is ideal if you want to:
+
+* Showcase your WordPress plugins on your website
+* Display GitHub repositories on your site
+* Display and highlight premium or third-party plugins
+* Build consistent and beautiful cards with customizable layouts
+* Add .org features like plugin screenshots or profile badges to your site
 
 [PREMIUM ADD-ON - WP Envato Affiliate Card](http://b-website.com/wp-envato-affiliate-card-powered-envato-market-api "WP Envato Affiliate Card")
 
-= Languages =
+== GitHub ==
 
-Please <a href="https://translate.wordpress.org/projects/wp-plugins/wp-plugin-info-card">contribute a translation on the plugin translation page</a>.
+Feel free to make pull requests or issues on the <a href="https://github.com/dlxplugins/wp-plugin-info-card">WP Plugin Info Card GitHub account</a>.
 
-= GitHub =
+> Credits: Originally developed and maintained by <a href="https://www.b-website.com/">Brice CAPOBIANCO</a>.
 
-Feel free to make pull requests or issues on the <a href="https://github.com/mediaron/wp-plugin-info-card">WP Plugin Info Card GitHub account</a>.
+== How can I report security bugs? ==
 
+You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/wp-plugin-info-card)
 
 == Installation ==
 
@@ -74,36 +131,296 @@ Feel free to make pull requests or issues on the <a href="https://github.com/med
 
 == Frequently Asked Questions ==
 
-= Is the card-flipping effect cross-browser compatible? =
+= Why use this instead of the default WordPress Plugin block? =
 
-Yes, it is compatible with most recent browsers, except for Opera (but IE10+ works!)
+The default block only supports WordPress.org plugins and offers limited layout control. WP Plugin Info Card supports multiple sources, including GitHub, Easy Digital Downloads, and third-party plugins, and provides flexible layouts, grid options, and over a dozen card schemes.
 
-= How do I create my own template? =
+This makes it easier to create consistent, visually appealing plugin and project showcases across your site.
 
-This video shows you how:
+= Can I display GitHub repositories? =
+
+Yes. Use the GitHub Info Card block or shortcode to display repositories with metadata and links. When displaying GitHub repositories using the Block Editor, you can add multiple projects to form a gorgeous card grid.
+
+= Can I add plugins not hosted on WordPress.org? =
+
+Yes. You can add third-party or private plugins, including EDD (Easy Digital Downloads) products.
+
+= Does this work with Easy Digital Downloads? =
+
+Yes. WP Plugin Info Card supports Easy Digital Downloads, so you can showcase your plugins alongside WordPress.org plugins.
+
+For <a href="https://docs.mediaron.com/product/wp-plugin-info-card/easy-digital-downloads-integration/">WP Plugin Info Card to work properly with EDD</a> the following add-ons are recommended:
+
+* Software Licensing (Required)
+* Product Reviews (optional, but nice to have)
+
+= Does this slow down my site? =
+
+No, and it shouldn't. If it does, please leave a support request. Everything is designed to be cached and lazy-loaded where appropriate. If you find something loading where it shouldn't, it's not intentional and should be addressed.
+
+= Can I use this with classic themes? =
+
+Yes, you can use this with classic themes, the Classic Editor, and even your favorite page builder such as Elementor via the plugin's robust shortcode support.
+
+If you'd prefer to stick with blocks to build the layouts and use a shortcode to output, I recommend the free companion tool <a href="https://wordpress.org/plugins/pattern-wrangler/">Pattern Wrangler</a>. You can create a new pattern, add and configure the blocks, and copy the shortcode to display anywhere.
+
+= Can I use this with a page builder? =
+
+The plugin has robust shortcode support, should you need to use this in a page builder such as Divi, Elementor, Beaver Builder, and more.
+
+If you'd prefer to stick with blocks to build the layouts and use a shortcode to output, I recommend the free companion tool <a href="https://wordpress.org/plugins/pattern-wrangler/">Pattern Wrangler</a>. You can create a new pattern, add and configure the blocks, and copy the shortcode to display anywhere.
+
+= Can I customize the plugin titles being displayed? =
+
+Yes, in the block editor, you can customize the title for each displayed plugin in the block editor sidebar.
+
+For shortcodes, where plugins are displayed, simply use `plugin-slug="my custom title"`. For example, for this plugin, you would use: `wp-plugin-info-card="My Plugin Info Card"`.
+
+See shortcode usage <a href="https://docs.mediaron.com/product/wp-plugin-info-card/wp-pic">for custom titles</a>.
+
+= What layouts/color schemes come with the plugin? =
+
+For the main plugin card block/shortcode, there are <a href="https://docs.mediaron.com/product/wp-plugin-info-card/layouts">five different layouts</a>, and <a href="https://docs.mediaron.com/product/wp-plugin-info-card/schemes">fourteen color schemes</a>.
+
+= Is the Screenshots block compatible with other Lightbox scripts? =
+
+The plugin uses Fancybox for its slideshows, but if you have <a href="https://fooplugins.com/foobox/">FooBox Premium</a>, you can use its functionality to show-off the various screenshots (including animated Gifs).
+
+= Is the default card-flipping effect cross-browser compatible? =
+
+Yes, it is compatible with most modern browsers, including iOS Safari/Chrome.
+
+= Can I create my own template/layout/card? =
+
+Yes, this video shows you how:
 
 [youtube https://www.youtube.com/watch?v=hFsVrjQXV_E&t=6s&rel=0]
 
 
 == Screenshots ==
 
-1. Plugin identity card
-2. Admin page
-3. Dashboard widget
-4. Shortcode builder
-5. Shortcode button
-6. Another example with a theme (back of the card), a plugin with a custom icon, a plugin without icon (default WorPress logo)
-7. Theme with the large layout
-8. Plugin with the large layout
-9. Plugin with the large layout in the sidebar
-10. WordPress layout with a plugin card
-11. WordPress layout with themes and 2 columns
+1. Card Layout (Plugins) with one showing the back of the card.
+2. Admin page showing EDD, Custom Plugins, and GitHub Card options.
+3. Theme Card Layouts showing Info Card, Ratings Card, and Large format card for Ollie theme.
+4. Author Query displaying cards in a 3-column grid.
+5. Plugin Screenshots Info Card - Display a plugin with screenshots (if available).
+6. GitHub Info Cards are displayed in a grid.
+7. WordPress.org Profile badges displaying in a grid.
 
 == Changelog ==
 
+= 6.5.7 =
+* Released 2026-12-07
+* Fix: GitHub cache could not be saved without revoking a token. A new save button now appears when a GitHub token is saved.
+* New: Custom plugins can now post screenshots, and they are available with the block screenshots block.
+
+= 6.5.5 =
+* Released 2026-11-29
+* New: Each GitHub card can use its own colors instead of the grid colors.
+* New: A GitHub card avatar can use the repository author photo, a custom image, or the GitHub logo. Cards that already have a custom image keep it.
+* New: GitHub Info Cards are on by default for new installs and for sites that have never saved this setting. Sites already saved as off stay off.
+* New: GitHub repository data has its own cache lifetime, in minutes. The default is 720 (12 hours). Plugin and theme cards are unchanged.
+* New: The GitHub settings screen can clear only the GitHub repository cache, and it shows the same review prompt as the main screen.
+* New: GitHub cards and shortcodes have a Download + Version button. When a repository has a release, the button reads Download v1.0.0 and links to that release. A tag that already starts with v is not doubled.
+* Fix: The GitHub card grid column setting applies when the grid contains a single card.
+* Fix: Custom plugins on the screenshots card use their own review and download links. Ratings and stats no longer point at WordPress.org.
+* Fix: A ratings card with no active installs shows 0+.
+* Fix: WordPress layout stars stay intact when a theme styles WooCommerce star ratings.
+
+= 6.5.0 =
+* Released 2026-11-18
+* Security: This is a security release. Please update.
+* Security (GitHub Block and Shortcode): The GitHub data route now requires a user who can edit posts. Public GitHub cards must present the token created for that card, and they can no longer skip the cache. Public plugin and theme card routes no longer accept GitHub lookups. Before this, an anonymous request could spend the site's GitHub token allowance on a repository the caller chose.
+* Security (Query Block & Shortcode): Directory query routes now require a user who can edit posts, and each request is limited to 24 results. Before this, an anonymous search could make this site call WordPress.org for every result.
+* Security (EDD): Public REST card lookups no longer include Easy Digital Downloads license counts or lifetime download totals. Editors can still see those totals, and license counts no longer load every license row.
+* Security: Public card requests accept only plugin and theme slugs, at most 10 slugs, and can no longer set the cache lifetime or schedule a custom-plugin refresh.
+* Security: The opt-in custom plugin JSON endpoint now rejects unknown plugins, disabled exports, and a wrong passcode with the same response before any data is returned. Existing REST URLs that include the passcode keep working. A passcode may also be sent in the X-WPPIC-Passcode header.
+
+= 6.4.9 =
+* Released 2026-11-16
+* Fix: Site-wide plugins would populate empty in certain situations, specifically on WP Playground. This fixes potential fatals with empty site data.
+
+= 6.4.8 =
+* Released 2026-11-16
+* New: GitHub Cards can now be enabled and displayed without a personal access token. Please note that GitHub limits requests to 60 per hour without a token. This option is useful if you need a quick test or demo of the cards without jumping through the hoops of acquiring a token.
+* Tested successfully up to WordPress 7.2.
+
+= 6.4.5 =
+* Released 2026-11-16
+* Removing references to old DLX site and documentation.
+* Updating docs and GitHub token help to point to right location.
+
+= 6.4.4 =
+* Released 2026-11-01
+* Fix: Pasting in a GitHub repo in the editor would cause an unresolved error.
+* Fix: Releases/downloads would never be retrieved due to a deprecated has_downloads key.
+* New: Adding dismissible ratings nag to the admin to help promote the plugin.
+* New: Added support shortcut link for those needing more urgent help.
+
+= 6.4.2 =
+* Released 2026-10-28
+* Fix: Clicking next/previous in a slideshow would invalidate the lightbox for FooBox Premium.
+New: The Plugin Screenshots block/shortcode now supports FooBox Premium for launching its images in a modal.
+* Fix: Auto-load files now have abspath checks.
+
+= 6.4.0 =
+* Released 2026-10-07
+* Security: Shortcode attributes used for AJAX-loaded cards (`type`, `layout`, `expiration`) were not escaped, allowing Contributor+ users to store a Cross-Site Scripting payload. Attributes are now validated on input and escaped on output. The AJAX card handler and custom image output in card templates were hardened as well.
+* Security: Extra template hardening thanks to Plugin Check. 
+
+= 6.3.5 =
+* Released 2026-09-23
+* Fix: Copying and pasting a theme URL into the block plugin now switches you automatically to the 'theme' asset type.
+* Fix: The flex layout's image could overlap the container.
+
+= 6.3.4 =
+* Released 2026-06-27
+* Fix: Updating documentation URLs in the plugin and admin.
+* New: GitHub Card Grid blocks have been updated to make it easier to navigate between parent and child blocks.
+* Update: Making sure Badges block and shortcode still works with new .org profile changes.
+
+= 6.3.3 =
+* Released 2026-06-01
+* Fix: GitHub Card styles weren't loading for shortcodes.
+* Fix: GitHub Card avatars would 404 with no fallback. Avatars are now lazy-loaded with a default if the image fails to load.
+* Fix: Profile badges have been updated with the new org layout for scraping.
+
+= 6.3.2 =
+* Released 2026-05-08
+* Fix: Add EDD download would cause nonce error with EDD enabled.
+
+= 6.3.1 =
+* Released 2026-04-05
+* Fix: Certain CSS minifiers would strip out Star Rating CSS or encode it.
+* Fix: JavaScript could load in unpredictable places, causing previews to be warped.
+* Fix: SVG closing HTML for footer SVGs could break some blocks/query monitor.
+* Fix: Resolving PHPStan errors, extra harderning.
+* Fix: Multiple cards in the card block would be mis-aligned on tablet.
+
+= 6.3.0 =
+* Released 2026-02-05
+* Fixing nonce validation in custom plugin creation, fixing potential CSRF attacks.
+
+= 6.2.0 =
+* Released 2025-12-27
+* New: Profile Badges block and shortcode. Display your WordPress.org profile badges on your own site.
+* New: Screenshots block updated to block.json API version 3, bringing all blocks to v3 in preparation for WordPress 7.0.
+* New: Added gallery capabilities to the Screenshots block.
+* Fix: Theme and plugin download counts are now consistently rounded down.
+* Fix: Resolved navigation style issues in the Screenshots block within the block editor.
+* Fix: Resolved alignment issues with the Screenshots block in the block editor and frontend.
+* Fix: Corrected icon alignment in the Screenshots block.
+* Fix: Download button on the Ratings card has been corrected to extend full-width and height.
+* Fix: Removing false height from Large layout card.
+* Fix: Fixing alignment in Query block.
+* Fix: Fixed overly aggressive sanitization of the author link in the Flex card layout.
+* Fix: Prevented grid columns from stretching excessively.
+* Fix: Removed a JavaScript warning in the GitHub Info Card block.json.
+
+= 6.1.4 =
+* Released 2025-12-08
+* Bug fix: Dashboard widget wasn't styled correctly.
+* Bug fix: TinyMCE button wasn't showing for classic editor.
+
+= 6.1.1 =
+* Released 2025-09-04
+* Bug fix: Multisite installations couldn't access REST APIs for new GitHub Info Cards and also Custom Plugins REST API.
+* Bug fix: Screenshots Card was erroring out in the block editor on iframe only installs.
+
+= 6.1.0 =
+* Released 2025-09-02
+* New: Admin panel option for enabling GitHub Info Cards.
+* New: Cards support lazy loading for performance.
+
+= 6.0.0 =
+* Released 2025-08-19
+* New feature: New margin controls on the plugin cards for better appearance.
+* New feature: Added transforms to the main card block and the screenshots block.
+* Bug fix: A lot of code cleanup has been done.
+* Bug fix: Font sizes on title cards were too large and had too much padding.
+* Bug fix: Resolved block icons not rendering correctly.
+
+= 5.4.1 =
+* Released 2025-06-02
+* Resolving fatal error when uninstalling the plugin.
+* Fixing typo with unterminated quote in SVG code.
+* Setting false on script instead of null.
+
+= 5.4.0 =
+* Released 2025-05-30
+* Security fix: Container ID in shortcode / block wasn't properly escaped, resulting in a stored Cross-Site Scripting vulnerability. Props Peter Thaleikis from Wordfence for reporting the issue.
+
+= 5.3.1 =
+* Released 2025-04-22
+* Security fix: Follow up from last release, there is an additional security fix to resolve CSRF issues.
+
+= 5.3.0 =
+* Released 2025-04-21
+* Security fix: Minor CSRF vulnerability reported. This update addresses any non-nonced code.
+* Added security info to readme for better contact availability.
+
+= 5.2.5 =
+* Released 2024-07-20
+* New feature: override plugin and theme titles, including in the grid layouts.
+* New feature: hide a plugin or theme from a grid layout.
+* New feature: Query block and shortcode now supports CSS Grid for layout structure.
+* New feature: You can now skip and exclude animated GIFs from the plugin screenshots block for performance reasons.
+* Block tweak: Main plugin info card block has better usability and overridable titles.
+* Block tweak: Query block has been redesigned for more intuitive searching.
+* Block tweak: Site Plugins Grid now loads immediately without requiring an extra button click.
+* Block tweak: Removed the Edit button from the Site Plugins Grid as it was redundant.
+* Bug fix: Lightbox wasn't working on some installs for the screenshots block/shortcode.
+* Bug fix: Stats columns in the screenshots block/shortcode looks much better on mobile devices now.
+
+
+= 5.2.0 =
+* Released 2024-07-17
+* New Feature: Added Easy Digital Downloads integration.
+* Bug fix: Fixing large layout in the block editor.
+* Bug fix: Fixing mobile styling in the admin options.
+
+= 5.1.1 =
+* Released 2024-07-09
+* New feature: data is stored as options for redundancy and performance.
+* Bug fix: Lazy loading the screenshots block was causing layout inconsistencies, so it has been reworked.
+* New feature: can clear the backup options from the admin panel.
+* Bug fix: Flex layout now has a max-width of 772px to match the smaller banner sizes.
+* Bug fix: Fixed broken HTML tag, which was causing columns to invalidate.
+
+= 5.0.0 =
+* Released 2024-03-06
+* New admin panel look and feel.
+* New Plugin Screenshots block and shortcode allows you to display plugin screenshots.
+
+= 4.0.10 =
+* Released 2023-12-12
+* Fixing translations not being set properly with the text domain.
+
+= 4.0.9 =
+* Released 2023-10-13
+* Bug fix: beginning and trailing slashes broke the output on the frontend.
+* Bug fix: editor now strips out slashes on blur.
+* Enhancement: copying/pasting a .org URL into the block editor now automatically converts it to a slug.
+
+= 4.0.7 =
+* Released 2023-08-05
+* Fixed a block editor bug where certain plugins were not returning a `require` argument.
+* Fixed a block editor bug where the site plugin list wasn't loading to due an invalid object type.
+* Tested with WordPress 6.3 and resolved any deprecation notices.
+
+= 4.0.5 =
+* Released 2023-06-17
+* Fixed a bug where the WordPress default layout was not saving.
+* Added block transforms for the main block so that pasting a theme or plugin URL should pull up WP Plugin Info Card automatically.
+* Added block transform to convert from regular embed into info card block.
+
+= 4.0.1 =
+* Released 2023-02-14
+* Fixing undefined index in the main shortcode output.
+
 = 4.0.0 =
 * Released 2023-01-20
-* New shortcode and block: <a href="https://wppic.mediaron.com/blocks/site-plugins-card-grid">Site Plugins Card Grid</a>.
+* New shortcode and block: Site Plugins Card Grid.
 * The plugin's code and build scripts have been updated to the latest standards.
 
 = 3.4.6 =
@@ -402,5 +719,5 @@ This video shows you how:
 
 == Upgrade Notice ==
 
-= 4.0.0 =
-Added new site plugins shortcode and block. The plugin's code and build tools have been updated to the latest standards.
+= 6.5.7 =
+GitHub cache could not be saved without revoking a token. A new save button now appears when a GitHub token is saved. Custom plugins can now post screenshots, and they are available with the block screenshots block.

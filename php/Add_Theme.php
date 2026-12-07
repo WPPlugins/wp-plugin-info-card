@@ -7,6 +7,10 @@
 
 namespace MediaRon\WPPIC;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Helper class for for add theme functionality.
  */
@@ -40,6 +44,9 @@ class Add_Theme {
 	 */
 	public function api_parser( $wppic_data, $type, $slug ) {
 		if ( 'theme' === $type ) {
+
+			// Trip forward and trailing slashes from slug.
+			$slug = trim( $slug, '/' );
 
 			require_once ABSPATH . 'wp-admin/includes/theme.php';
 			$theme_info = themes_api(
@@ -82,7 +89,7 @@ class Add_Theme {
 		$type       = $data[0];
 		$wppic_data = $data[1]; // used in the included templates.
 		$image      = $data[2]; // used in the included templates.
-		$layout     = '-' . $data[3];
+		$layout     = '-' . sanitize_key( $data[3] );
 
 		if ( 'theme' === $type ) {
 
@@ -101,7 +108,6 @@ class Add_Theme {
 		}
 
 		return $content;
-
 	}
 
 	/**
@@ -113,7 +119,7 @@ class Add_Theme {
 	 */
 	public function mce_type( $parameters ) {
 		$parameters['types'][] = array(
-			'text'  => 'Theme',
+			'text'  => __( 'Theme', 'wp-plugin-info-card' ),
 			'value' => 'Theme',
 		);
 		return $parameters;
@@ -183,7 +189,7 @@ class Add_Theme {
 			$content .= '<a class="wp-pic-widget-name" href="' . esc_url( $wppic_data->url ) . '" target="_blank" title="' . __( 'WordPress.org Theme Page', 'wp-plugin-info-card' ) . '">' . esc_html( $wppic_data->name ) . '</a>';
 			$content .= '<span class="wp-pic-widget-rating"><span>' . __( 'Ratings:', 'wp-plugin-info-card' ) . '</span> ' . esc_html( $wppic_data->rating ) . '%';
 			if ( ! empty( $wppic_data->num_ratings ) ) {
-				$content .= ' ( ' . esc_html( $wppic_data->num_ratings ) . ' votes)';
+				$content .= ' (' . esc_html( $wppic_data->num_ratings ) . esc_html__( ' votes', 'wp-plugin-info-card' ) . ')';
 			}
 			$content .= '</span>';
 			$content .= '<span class="wp-pic-widget-downloaded"><span>' . __( 'Downloads:', 'wp-plugin-info-card' ) . '</span> ' . esc_html( $wppic_data->downloaded ) . '</span>';

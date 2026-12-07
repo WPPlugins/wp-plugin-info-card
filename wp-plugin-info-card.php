@@ -7,13 +7,14 @@
 
 /**
  * Plugin Name: WP Plugin Info Card
- * Plugin URI: https://mediaron.com/wp-plugin-info-card/
+ * Plugin URI: https://wordpress.org/plugins/wp-plugin-info-card/
  * Description: WP Plugin Info Card displays plugins & themes identity cards in a beautiful box with a smooth rotation effect using WordPress.org Plugin API & WordPress.org Theme API. Dashboard widget included.
  * Author: Brice CAPOBIANCO, Ronald Huereca
  * Author URI: https://mediaron.com
- * Version: 4.0.0
- * Domain Path: /langs
+ * Version: 6.5.7
  * Text Domain: wp-plugin-info-card
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 namespace MediaRon\WPPIC;
@@ -36,7 +37,7 @@ if ( file_exists( __DIR__ . '/lib/autoload.php' ) ) {
  * Define Constants.
  */
 if ( ! defined( 'WPPIC_VERSION' ) ) {
-	define( 'WPPIC_VERSION', '4.0.0' );
+	define( 'WPPIC_VERSION', '6.5.7' );
 }
 if ( ! defined( 'WPPIC_PATH' ) ) {
 	define( 'WPPIC_PATH', plugin_dir_path( __FILE__ ) . '/src/' );
@@ -102,14 +103,19 @@ class WP_Plugin_Info_Card {
 	 * @access private
 	 */
 	private function __construct() {
-		// i18n initialization.
-		load_plugin_textdomain( 'wp-plugin-info-card', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
+		// do nothing for now.
 	}
 
 	/**
 	 * Run when plugins have finished loading. Begin main initialization.
 	 */
 	public function plugins_loaded() {
+		/**
+		 * Fires before the plugin has been loaded and initialized.
+		 *
+		 * @since 5.2.0
+		 */
+		do_action( 'pre_wppic_loaded' );
 
 		// Register block related hooks.
 		$blocks = new Blocks();
@@ -131,10 +137,35 @@ class WP_Plugin_Info_Card {
 		$add_theme = new Add_Theme();
 		$add_theme->run();
 
+		// Set up GitHub.
+		$github = new GitHub();
+		$github->run();
+
 		// Set up shortcodes and callbacks.
 		$shortcodes = new Shortcodes();
 		$shortcodes->run();
 
+		// Set up import/export.
+		Import_Export::setup_rest_routes();
+		Import_Export::setup_actions_and_filters();
+
+		if ( Functions::is_edd_installed() ) {
+			$edd = new EDD();
+			$edd->run();
+		}
+
+		// For the admin.
+		if ( is_admin() ) {
+			// Set up admin.
+			new Admin\Init();
+		}
+
+		/**
+		 * Fires after the plugin has been loaded and initialized.
+		 *
+		 * @since 5.2.0
+		 */
+		do_action( 'wppic_loaded' );
 	}
 }
 
@@ -143,7 +174,7 @@ add_action( 'plugins_loaded', 'MediaRon\WPPIC\wp_plugin_info_card_instantiate' )
 /**
  * Instantiate the WPPIC class.
  */
-function wp_plugin_info_card_instantiate() {
+function wp_plugin_info_card_instantiate() { // phpcs:ignore
 	$wppic = WP_Plugin_Info_Card::get_instance();
 	$wppic->plugins_loaded();
 }
